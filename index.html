@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121b28">
+  <meta name="description" content="教會小組破冰遊戲。58 道題目、隨機不重複抽題與倒數計時，用手機就能主持。">
+  <title>你說我做大家猜｜教會小組破冰遊戲</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./questions.js" defer></script>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="回到遊戲頂端">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>教會小組 · 破冰遊戲</span>
+      </a>
+      <a id="rules-link" class="rules-link" href="#host-rules">主持人規則</a>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h1><span>你說</span><span>我做</span><span>大家猜</span></h1>
+        <p>A 說指令 <span aria-hidden="true">／</span> B 做動作 <span aria-hidden="true">／</span> 大家一起猜</p>
+      </div>
+      <noscript><p class="noscript">請在瀏覽器開啟 JavaScript，才能抽題與計時。</p></noscript>
+
+      <div class="dashboard">
+        <section class="panel filters" aria-labelledby="categories-title">
+          <div class="section-heading">
+            <h2 id="categories-title">題目分類</h2>
+            <span id="category-count-label">剩餘 <strong id="remaining-count">58</strong> 題</span>
+          </div>
+          <div class="categories" id="categories" role="group" aria-label="選擇抽題分類"></div>
+        </section>
+
+        <section class="prompt" aria-labelledby="prompt-title">
+          <div class="section-heading prompt-heading">
+            <h2 id="prompt-title">本輪題目</h2>
+            <span class="prompt-tag" id="prompt-tag">待抽題</span>
+          </div>
+          <div class="prompt-body">
+            <div class="prompt-content">
+              <p id="question-text" class="question-text">準備好了嗎？</p>
+              <p id="prompt-hint" class="prompt-hint">先抽一題，再把手機交給 A。</p>
+            </div>
+            <div class="card-art" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="prompt-controls">
+            <button id="draw-button" class="button draw-button" type="button" disabled>
+              <span class="shuffle" aria-hidden="true">⤨</span><span id="draw-label">隨機抽題</span>
+            </button>
+            <button id="reveal-button" class="button reveal-button" type="button" aria-controls="question-text" disabled>顯示題目</button>
+          </div>
+        </section>
+
+        <section class="panel timer" id="timer" aria-labelledby="timer-title">
+          <div class="section-heading">
+            <h2 id="timer-title">倒數計時</h2>
+            <span class="timer-status" id="timer-status" role="status">準備中</span>
+          </div>
+          <div class="timer-readout">
+            <div id="timer-display" role="timer" aria-label="剩餘時間">00:45</div>
+            <div class="timer-options" role="group" aria-label="每題秒數">
+              <button type="button" data-duration="30" aria-pressed="false">30 秒</button>
+              <button type="button" data-duration="45" aria-pressed="true">45 秒</button>
+              <button type="button" data-duration="60" aria-pressed="false">60 秒</button>
+            </div>
+          </div>
+          <div class="timer-controls">
+            <button id="timer-button" class="button timer-button" type="button" disabled>開始計時</button>
+            <button id="timer-reset" class="button timer-reset" type="button" disabled>重設計時</button>
+          </div>
+        </section>
+
+        <section class="panel progress-card" aria-labelledby="progress-title">
+          <div class="section-heading">
+            <h2 id="progress-title">遊戲進度</h2>
+            <span><strong id="used-count">0</strong><span id="total-count"> / 58 題</span></span>
+          </div>
+          <progress id="overall-progress" aria-label="已抽題數" value="0" max="58"></progress>
+          <div class="progress-footer">
+            <span>本場已抽題數</span>
+            <button id="game-reset" class="reset-link" type="button" disabled>重置遊戲</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="sr-only" id="game-status" role="status"></p>
+
+      <details class="host-rules" id="host-rules">
+        <summary><span class="rules-icon" aria-hidden="true">?</span>主持人規則</summary>
+        <ol>
+          <li>主持人抽題，按「顯示題目」只讓 A 看。看完先把題目藏起來，再開始計時。</li>
+          <li>A 只能用口頭指令引導 B，禁止示範、說出答案、諧音或使用直接提示答案的詞語。</li>
+          <li>B 只照指令做動作，禁止自行加動作或說出答案。</li>
+          <li>其他人自由搶答，限時內猜中即過關。猜中或時間到就換 A、B，再抽下一題。</li>
+        </ol>
+      </details>
+    </main>
+  </div>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">要重置遊戲嗎？</h2>
+      <p>抽題進度會歸零，所有題目可以重新抽選。</p>
+      <div class="dialog-controls">
+        <button class="button timer-reset" type="submit" value="cancel" autofocus>取消</button>
+        <button id="reset-confirm" class="button timer-button" type="submit" value="reset">確認重置</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
